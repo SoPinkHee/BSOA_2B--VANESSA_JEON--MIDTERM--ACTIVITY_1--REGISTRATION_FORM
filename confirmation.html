@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>✔️ Enrollment Confirmation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="confirm-page">
+
+<div class="confirm-card">
+    <h1>🎓 Enrollment Submitted!</h1>
+    <p>Thank you for completing your enrollment form.</p>
+
+    <div class="info-box">
+        <p><strong>Name:</strong> <span id="confirm-name"></span></p>
+        <p><strong>Course:</strong> <span id="confirm-course"></span></p>
+        <p><strong>Year Level:</strong> <span id="confirm-year"></span></p>
+        <p><strong>Gender:</strong> <span id="confirm-gender"></span></p>
+        <p><strong>Contact:</strong> <span id="confirm-contact"></span></p>
+        <p><strong>Status:</strong>Pending Evaluation</p>
+        <p><strong>Enrollment ID:</strong>05-2001</p>
+    </div>
+
+    <button class="print-btn" onclick="window.print()">🖨 Print Confirmation</button>
+    <button class="back-btn" onclick="window.location.href='index.html'">⬅ Back to Form</button>
+</div>
+
+<script>
+const enrollmentData = JSON.parse(localStorage.getItem('enrollmentData'));
+if(enrollmentData){
+    document.getElementById('confirm-name').innerText = `${enrollmentData.fname} ${enrollmentData.mname} ${enrollmentData.lname}`;
+    document.getElementById('confirm-course').innerText = enrollmentData.course;
+    document.getElementById('confirm-year').innerText = enrollmentData.year;
+    document.getElementById('confirm-gender').innerText = enrollmentData.gender;
+    document.getElementById('confirm-contact').innerText = enrollmentData.contact;
+}
+</script>
+
+</body>
+</html>

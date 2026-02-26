@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>✍🏻 College Enrollment Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<label class="header">COLLEGE ENROLLMENT FORM</label>
+
+<form class="formmain">
+
+<div class="left">
+
+    <div class="name">
+        <div class="fname">
+            <label for="fname">FIRST NAME:</label>
+            <input type="text" id="fname" name="fname" class="textbox" required>
+        </div>
+
+        <div class="mname">
+            <label for="mname">MIDDLE NAME:</label>
+            <input type="text" id="mname" name="mname" class="textbox">
+        </div>
+
+        <div class="lname">
+            <label for="lname">LAST NAME:</label>
+            <input type="text" id="lname" name="lname" class="textbox" required>
+        </div>
+    </div>
+
+    <div class="birth">
+        <div class="day">
+            <label for="date">BIRTHDAY:</label>
+            <input type="date" id="date" name="birthday" onchange="calculateAge()" required>
+        </div>
+
+        <div class="age">
+            <label>AGE:</label>
+            <span id="age"></span>
+        </div>
+
+        <div class="place">
+            <label for="birthplace">BIRTHPLACE:</label>
+            <input type="text" id="birthplace" name="birthplace" class="textbox" required>
+        </div>
+    </div>
+
+    <div class="school">
+        <div class="courses">
+            <label for="course">COURSE:</label>
+            <select id="course" name="course" required>
+                <option value="">Select Course</option>
+                <option value="ACT">ACT (Associate in Computer Technology)</option>
+                <option value="BSOA">BSOA (Business Office Administration)</option>
+                <option value="BSE">ENTREP (Entrepreneurship)</option>
+                <option value="HM">HM (Hospitaly Management)</option>
+                <option value="CT">CT (Computer Technology)</option>
+            </select>
+        </div>
+
+        <div class="yr">
+            <label for="year">YEAR LEVEL:</label>
+            <select id="year" name="year_level" required>
+                <option value="">Select Year Level</option>
+                <option value="1st Year">1st Year</option>
+                <option value="2nd Year">2nd Year</option>
+                <option value="3rd Year">3rd Year</option>
+                <option value="4th Year">4th Year</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="info">
+        <div class="citizen">
+            <label for="citizenship">CITIZENSHIP:</label>
+            <input type="text" id="citizenship" name="citizenship" class="textbox" required>
+        </div>
+
+        <div class="sex">
+            <label>SEX:</label>
+            <input type="radio" name="gender" value="Male" required> Male
+            <input type="radio" name="gender" value="Female"> Female
+        </div>
+
+        <div class="civil">
+            <label for="civil">CIVIL STATUS:</label>
+            <select id="civil" name="civil_status" required>
+                <option value="">Select</option>
+                <option value="Single">Single</option>
+                <option value="Married">Married</option>
+                <option value="Widowed">Widowed</option>
+                <option value="Divorced">Divorced</option>
+            </select>
+        </div>
+    </div>
+
+</div>
+
+
+<div class="right">
+
+    <div class="add">
+        <div><label for="region">REGION:</label>
+            <input type="text" id="region" name="region" class="textbox" required>
+        </div>
+
+        <div><label for="province">PROVINCE:</label>
+            <input type="text" id="province" name="province" class="textbox" required>
+        </div>
+
+        <div><label for="city">CITY:</label>
+            <input type="text" id="city" name="city" class="textbox" required>
+        </div>
+
+        <div><label for="barangay">BARANGAY:</label>
+            <input type="text" id="barangay" name="barangay" class="textbox" required>
+        </div>
+
+        <div><label for="street">HOUSE NO./ STREET:</label>
+            <input type="text" id="street" name="street" class="textbox" required>
+        </div>
+
+        <div><label for="contact">CONTACT NO.:</label>
+            <input type="tel" id="contact" name="contact"
+                   pattern="[0-9]{11}" maxlength="11"
+                   placeholder="09XXXXXXXXX"
+                   class="concat" required>
+        </div>
+    </div>
+
+    <div class="creds">
+        <label>CREDENTIALS SUBMITTED:</label><br>
+        <input type="checkbox" name="credentials[]" value="Form 138"> FORM-138 (High School Card)<br>
+        <input type="checkbox" name="credentials[]" value="Form 137"> FORM-137<br>
+        <input type="checkbox" name="credentials[]" value="Birth Certificate"> BIRTH CERTIFICATE<br>
+        <input type="checkbox" name="credentials[]" value="Good Moral"> GOOD MORAL CERTIFICATE<br>
+        <input type="checkbox" name="credentials[]" value="Transfer Credential"> CERTIFICATE OF TRANSFER CREDENTIALS<br>
+        <input type="checkbox" name="credentials[]" value="TOR"> TRANSCRIPT OF RECORDS<br>
+        <input type="checkbox" name="credentials[]" value="Summer Permit"> SUMMER PERMIT / PERMIT TO CROSS ENROLL<br>
+        <input type="checkbox" name="credentials[]" value="Picture"> PICTURE<br>
+        <input type="checkbox" name="credentials[]" value="PSA"> PSA / NSO
+    </div>
+
+    <br>
+    <button type="submit"><b>SUBMIT</b></button>
+    <button type="reset"><b>CLEAR</b></button>
+
+</div>
+
+</form>
+
+<script>
+function calculateAge() {
+    const birthdateInput = document.getElementById('date').value;
+    const ageDisplay = document.getElementById('age');
+    if (!birthdateInput) { ageDisplay.innerText = ""; return; }
+    const birthDate = new Date(birthdateInput);
+    const today = new Date();
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthDiff = today.getMonth() - birthDate.getMonth();
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) age--;
+    if (age < 0) age = 0;
+    ageDisplay.innerText = age;
+}
+
+document.querySelector('.formmain').addEventListener('submit', function(e){
+    e.preventDefault();
+    const data = {
+        fname: document.getElementById('fname').value,
+        mname: document.getElementById('mname').value,
+        lname: document.getElementById('lname').value,
+        course: document.getElementById('course').value,
+        year: document.getElementById('year').value,
+        gender: document.querySelector('input[name="gender"]:checked')?.value || '',
+        contact: document.getElementById('contact').value
+    };
+    localStorage.setItem('enrollmentData', JSON.stringify(data));
+    window.location.href = 'confirmation.html';
+});
+</script>
+
+</body>
+</html>
